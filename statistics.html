@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管网统一模型库 - 模型统计</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="https://neeko-copilot.bytedance.net/api/text_to_image?prompt=China%20National%20Oil%20and%20Gas%20Pipeline%20Network%20Corporation%20logo%20blue%20orange%20minimalist%20corporate%20design&image_size=square" alt="国家管网" class="logo-image">
+                    <span class="logo-text">管网统一模型库</span>
+                </div>
+                <nav class="nav">
+                    <ul class="menu">
+                        <li class="menu-item" onclick="navigateTo('index.html')">
+                            <span class="menu-icon">🏠</span>
+                            <span class="menu-text">首页</span>
+                        </li>
+                        <li class="menu-item" onclick="navigateTo('register.html')">
+                            <span class="menu-icon">📝</span>
+                            <span class="menu-text">模型注册</span>
+                        </li>
+                        <li class="menu-item" onclick="navigateTo('preview.html')">
+                            <span class="menu-icon">👁️</span>
+                            <span class="menu-text">模型预览</span>
+                        </li>
+                        <li class="menu-item active">
+                            <span class="menu-icon">📊</span>
+                            <span class="menu-text">模型统计</span>
+                        </li>
+                        <li class="menu-item" onclick="navigateTo('scenario.html')">
+                            <span class="menu-icon">🎯</span>
+                            <span class="menu-text">模型场景</span>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="header-right">
+                    <span class="user-info">管理员</span>
+                    <span class="logout">退出</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-title">
+                <h1>模型统计</h1>
+                <p>数据统计与分析报表</p>
+            </div>
+
+            <div class="date-filter">
+                <span>时间范围:</span>
+                <select>
+                    <option>今日</option>
+                    <option>本周</option>
+                    <option>本月</option>
+                    <option>本季度</option>
+                    <option>本年</option>
+                </select>
+            </div>
+
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">📦</span>
+                        <span class="stat-title">模型总数</span>
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-change positive">+12%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">🚀</span>
+                        <span class="stat-title">活跃服务</span>
+                    </div>
+                    <div class="stat-value">89</div>
+                    <div class="stat-change positive">+5%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">📈</span>
+                        <span class="stat-title">总调用量</span>
+                    </div>
+                    <div class="stat-value">12.5K</div>
+                    <div class="stat-change positive">+23%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">⏱️</span>
+                        <span class="stat-title">平均响应</span>
+                    </div>
+                    <div class="stat-value">156ms</div>
+                    <div class="stat-change negative">-8%</div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>模型类型分布</h3>
+                    </div>
+                    <div class="chart-content">
+                        <div class="pie-chart"></div>
+                        <div class="pie-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #4CAF50;"></span>
+                                <span>水力计算 (35%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #2196F3;"></span>
+                                <span>热力仿真 (25%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #FF9800;"></span>
+                                <span>预测分析 (20%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #9C27B0;"></span>
+                                <span>优化决策 (12%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #f44336;"></span>
+                                <span>其他 (8%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>调用量趋势</h3>
+                    </div>
+                    <div class="chart-content">
+                        <div class="line-chart">
+                            <svg viewBox="0 0 400 200" class="line-svg">
+                                <defs>
+                                    <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#2a5298;stop-opacity:0.3" />
+                                        <stop offset="100%" style="stop-color:#1e3c72;stop-opacity:0.3" />
+                                    </linearGradient>
+                                    <filter id="lineGlow">
+                                        <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                        <feMerge>
+                                            <feMergeNode in="coloredBlur"/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+                                <line x1="40" y1="20" x2="40" y2="170" stroke="#eee" stroke-width="1"/>
+                                <line x1="40" y1="170" x2="380" y2="170" stroke="#eee" stroke-width="1"/>
+                                <line x1="40" y1="63" x2="380" y2="63" stroke="#f0f0f0" stroke-width="1" stroke-dasharray="3,3"/>
+                                <line x1="40" y1="116" x2="380" y2="116" stroke="#f0f0f0" stroke-width="1" stroke-dasharray="3,3"/>
+                                <path d="M 40 102 L 97 72 L 154 112 L 211 52 L 268 42 L 325 132 L 380 152" 
+                                      fill="none" stroke="#2a5298" stroke-width="3" filter="url(#lineGlow)"/>
+                                <path d="M 40 170 L 40 102 L 97 102 L 97 72 L 154 72 L 154 112 L 211 112 L 211 52 L 268 52 L 268 42 L 325 42 L 325 132 L 380 132 L 380 152 L 380 170 Z" 
+                                      fill="url(#lineGradient)"/>
+                                <circle cx="40" cy="102" r="5" fill="#2a5298" stroke="white" stroke-width="2"/>
+                                <circle cx="97" cy="72" r="5" fill="#2a5298" stroke="white" stroke-width="2"/>
+                                <circle cx="154" cy="112" r="5" fill="#2a5298" stroke="white" stroke-width="2"/>
+                                <circle cx="211" cy="52" r="5" fill="#2a5298" stroke="white" stroke-width="2"/>
+                                <circle cx="268" cy="42" r="5" fill="#2a5298" stroke="white" stroke-width="2"/>
+                                <circle cx="325" cy="132" r="5" fill="#2a5298" stroke="white" stroke-width="2"/>
+                                <circle cx="380" cy="152" r="5" fill="#2a5298" stroke="white" stroke-width="2"/>
+                                <text x="40" y="190" text-anchor="middle" fill="#888" font-size="11">周一</text>
+                                <text x="97" y="190" text-anchor="middle" fill="#888" font-size="11">周二</text>
+                                <text x="154" y="190" text-anchor="middle" fill="#888" font-size="11">周三</text>
+                                <text x="211" y="190" text-anchor="middle" fill="#888" font-size="11">周四</text>
+                                <text x="268" y="190" text-anchor="middle" fill="#888" font-size="11">周五</text>
+                                <text x="325" y="190" text-anchor="middle" fill="#888" font-size="11">周六</text>
+                                <text x="380" y="190" text-anchor="middle" fill="#888" font-size="11">周日</text>
+                                <text x="15" y="25" text-anchor="middle" fill="#888" font-size="10">高</text>
+                                <text x="15" y="175" text-anchor="middle" fill="#888" font-size="10">低</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h2>服务调用排行</h2>
+                </div>
+                <div class="ranking-list">
+                    <div class="ranking-item">
+                        <div class="rank">1</div>
+                        <div class="rank-info">
+                            <div class="rank-name">流量计算服务</div>
+                            <div class="rank-desc">供水管网流量实时计算</div>
+                        </div>
+                        <div class="rank-value">3.2K</div>
+                        <div class="rank-bar">
+                            <div class="rank-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank">2</div>
+                        <div class="rank-info">
+                            <div class="rank-name">压力分析服务</div>
+                            <div class="rank-desc">管网压力分布模拟</div>
+                        </div>
+                        <div class="rank-value">2.8K</div>
+                        <div class="rank-bar">
+                            <div class="rank-fill" style="width: 87%;"></div>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank">3</div>
+                        <div class="rank-info">
+                            <div class="rank-name">泄漏检测服务</div>
+                            <div class="rank-desc">智能泄漏点检测</div>
+                        </div>
+                        <div class="rank-value">1.5K</div>
+                        <div class="rank-bar">
+                            <div class="rank-fill" style="width: 47%;"></div>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank">4</div>
+                        <div class="rank-info">
+                            <div class="rank-name">能耗优化服务</div>
+                            <div class="rank-desc">管网能耗优化建议</div>
+                        </div>
+                        <div class="rank-value">1.2K</div>
+                        <div class="rank-bar">
+                            <div class="rank-fill" style="width: 37%;"></div>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank">5</div>
+                        <div class="rank-info">
+                            <div class="rank-name">水质预测服务</div>
+                            <div class="rank-desc">水质变化趋势预测</div>
+                        </div>
+                        <div class="rank-value">890</div>
+                        <div class="rank-bar">
+                            <div class="rank-fill" style="width: 28%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 管网统一模型库 - 版权所有</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

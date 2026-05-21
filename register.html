@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管网统一模型库平台 - 模型注册</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="https://neeko-copilot.bytedance.net/api/text_to_image?prompt=China%20National%20Oil%20and%20Gas%20Pipeline%20Network%20Corporation%20logo%20blue%20orange%20minimalist%20corporate%20design&image_size=square" alt="国家管网" class="logo-image">
+                    <span class="logo-text">管网统一模型库</span>
+                </div>
+                <nav class="nav">
+                    <ul class="menu">
+                        <li class="menu-item" onclick="navigateTo('index.html')">
+                            <span class="menu-icon">🏠</span>
+                            <span class="menu-text">首页</span>
+                        </li>
+                        <li class="menu-item active">
+                            <span class="menu-icon">📝</span>
+                            <span class="menu-text">模型注册</span>
+                        </li>
+                        <li class="menu-item" onclick="navigateTo('preview.html')">
+                            <span class="menu-icon">👁️</span>
+                            <span class="menu-text">模型预览</span>
+                        </li>
+                        <li class="menu-item" onclick="navigateTo('statistics.html')">
+                            <span class="menu-icon">📊</span>
+                            <span class="menu-text">模型统计</span>
+                        </li>
+                        <li class="menu-item" onclick="navigateTo('scenario.html')">
+                            <span class="menu-icon">🎯</span>
+                            <span class="menu-text">模型场景</span>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="header-right">
+                    <span class="user-info">管理员</span>
+                    <span class="logout">退出</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-title">
+                <h1>模型注册</h1>
+                <p>管理模型的注册与配置</p>
+            </div>
+
+            <div class="register-layout">
+                <aside class="category-sidebar">
+                    <div class="category-header">
+                        <span class="category-icon">📂</span>
+                        <span>模型分类</span>
+                        <button class="category-add-btn" onclick="showAddCategoryModal()" title="添加分类">+</button>
+                    </div>
+                    <ul class="category-list" id="categoryList">
+                        <li class="category-item active" data-category="all" onclick="selectCategory(this)">
+                            <span class="category-dot" style="background: #2a5298;"></span>
+                            <span>全部模型</span>
+                            <span class="category-count">156</span>
+                        </li>
+                        <li class="category-item" data-category="map" onclick="selectCategory(this)">
+                            <span class="category-dot" style="background: #4CAF50;"></span>
+                            <span>地图孪生模型</span>
+                            <span class="category-count">42</span>
+                            <button class="category-edit-btn" onclick="editCategory(event, this)" title="编辑">✏️</button>
+                            <button class="category-delete-btn" onclick="deleteCategory(event, this)" title="删除">🗑️</button>
+                        </li>
+                        <li class="category-item" data-category="algorithm" onclick="selectCategory(this)">
+                            <span class="category-dot" style="background: #2196F3;"></span>
+                            <span>通用算法模型</span>
+                            <span class="category-count">58</span>
+                            <button class="category-edit-btn" onclick="editCategory(event, this)" title="编辑">✏️</button>
+                            <button class="category-delete-btn" onclick="deleteCategory(event, this)" title="删除">🗑️</button>
+                        </li>
+                        <li class="category-item" data-category="business" onclick="selectCategory(this)">
+                            <span class="category-dot" style="background: #FF9800;"></span>
+                            <span>管网业务模型</span>
+                            <span class="category-count">45</span>
+                            <button class="category-edit-btn" onclick="editCategory(event, this)" title="编辑">✏️</button>
+                            <button class="category-delete-btn" onclick="deleteCategory(event, this)" title="删除">🗑️</button>
+                        </li>
+                        <li class="category-item" data-category="other" onclick="selectCategory(this)">
+                            <span class="category-dot" style="background: #9C27B0;"></span>
+                            <span>其他</span>
+                            <span class="category-count">11</span>
+                            <button class="category-edit-btn" onclick="editCategory(event, this)" title="编辑">✏️</button>
+                            <button class="category-delete-btn" onclick="deleteCategory(event, this)" title="删除">🗑️</button>
+                        </li>
+                    </ul>
+                </aside>
+
+                <div class="register-main">
+                    <div class="register-section">
+                <div class="section-header">
+                    <h2>注册新模型</h2>
+                </div>
+                <form class="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>模型名称 *</label>
+                            <input type="text" placeholder="请输入模型名称">
+                        </div>
+                        <div class="form-group">
+                            <label>模型版本 *</label>
+                            <input type="text" placeholder="如：V1.0.0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>模型类型 *</label>
+                            <select>
+                                <option value="">请选择类型</option>
+                                <option value="hydraulic">水力计算</option>
+                                <option value="thermal">热力仿真</option>
+                                <option value="prediction">预测分析</option>
+                                <option value="optimization">优化决策</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>所属领域 *</label>
+                            <select>
+                                <option value="">请选择领域</option>
+                                <option value="water">供水管网</option>
+                                <option value="sewer">排水管网</option>
+                                <option value="heating">热力管网</option>
+                                <option value="gas">燃气管网</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>模型格式 *</label>
+                            <select id="modelFormat" onchange="toggleModelSource()">
+                                <option value="">请选择格式</option>
+                                <option value="file">文件（Python包/模型文件）</option>
+                                <option value="command">命令行脚本</option>
+                                <option value="api">接口</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>更新频率</label>
+                            <select>
+                                <option value="">请选择更新频率</option>
+                                <option value="realtime">实时</option>
+                                <option value="hourly">每小时</option>
+                                <option value="daily">每天</option>
+                                <option value="weekly">每周</option>
+                                <option value="monthly">每月</option>
+                                <option value="quarterly">每季度</option>
+                                <option value="yearly">每年</option>
+                                <option value="manual">手动更新</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>模型描述</label>
+                        <textarea rows="3" placeholder="请输入模型描述"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>作者</label>
+                            <input type="text" placeholder="请输入作者名称">
+                        </div>
+                        <div class="form-group">
+                            <label>联系邮箱</label>
+                            <input type="email" placeholder="请输入联系邮箱">
+                        </div>
+                    </div>
+                    <div class="form-group" id="modelFileGroup">
+                        <label>模型文件上传</label>
+                        <div class="upload-area">
+                            <span class="upload-icon">📁</span>
+                            <span class="upload-text">点击或拖拽上传模型文件</span>
+                            <span class="upload-hint">支持 .zip, .tar.gz, .json, .py, .whl, .egg 格式</span>
+                        </div>
+                        <div class="file-type-info">
+                            <div class="file-type-card">
+                                <span class="file-type-icon">🐍</span>
+                                <div class="file-type-desc">
+                                    <strong>Python包</strong>
+                                    <p>支持 .py, .whl, .egg 格式，或包含setup.py的压缩包</p>
+                                </div>
+                            </div>
+                            <div class="file-type-card">
+                                <span class="file-type-icon">⚙️</span>
+                                <div class="file-type-desc">
+                                    <strong>命令行脚本</strong>
+                                    <p>支持shell脚本、批处理文件或可执行文件</p>
+                                </div>
+                            </div>
+                            <div class="file-type-card">
+                                <span class="file-type-icon">📦</span>
+                                <div class="file-type-desc">
+                                    <strong>模型文件</strong>
+                                    <p>支持 TensorFlow、PyTorch、ONNX 等模型格式</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" id="modelCommandGroup" style="display: none;">
+                        <label>命令行执行命令</label>
+                        <div class="command-input-group">
+                            <span class="command-prefix">python</span>
+                            <input type="text" placeholder="main.py --input data.json --output result.json" class="command-input" id="modelCommand">
+                        </div>
+                        <p class="command-hint">示例: <code>python main.py --input data.json</code> 或 <code>./run.sh --config config.yaml</code></p>
+                    </div>
+                    <div class="form-group" id="modelApiGroup" style="display: none;">
+                        <label>模型接口地址</label>
+                        <input type="url" placeholder="请输入模型接口地址，如：http://api.example.com/model" class="api-url-input">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary">取消</button>
+                        <button type="submit" class="btn btn-primary">提交注册</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h2>已注册模型列表</h2>
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索模型名称..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                </div>
+                <div class="model-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>模型名称</th>
+                                <th>版本</th>
+                                <th>类型</th>
+                                <th>领域</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>管网水力模型</td>
+                                <td>V3.2</td>
+                                <td>水力计算</td>
+                                <td>供水管网</td>
+                                <td><span class="status running">运行中</span></td>
+                                <td>
+                                    <button class="action-btn edit">编辑</button>
+                                    <button class="action-btn delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>热力管网仿真模型</td>
+                                <td>V2.1</td>
+                                <td>热力仿真</td>
+                                <td>热力管网</td>
+                                <td><span class="status running">运行中</span></td>
+                                <td>
+                                    <button class="action-btn edit">编辑</button>
+                                    <button class="action-btn delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>水质预测模型</td>
+                                <td>V1.5</td>
+                                <td>预测分析</td>
+                                <td>供水管网</td>
+                                <td><span class="status stopped">已停止</span></td>
+                                <td>
+                                    <button class="action-btn edit">编辑</button>
+                                    <button class="action-btn delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>管网优化模型</td>
+                                <td>V2.0</td>
+                                <td>优化决策</td>
+                                <td>排水管网</td>
+                                <td><span class="status pending">待审核</span></td>
+                                <td>
+                                    <button class="action-btn edit">编辑</button>
+                                    <button class="action-btn delete">删除</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <span>共 156 条记录</span>
+                    <button class="page-btn">上一页</button>
+                    <span class="current-page">1</span>
+                    <button class="page-btn">下一页</button>
+                </div>
+            </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 管网统一模型库 - 版权所有</p>
+        </footer>
+    </div>
+
+    <!-- 分类管理模态框 -->
+    <div class="modal" id="categoryModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加分类</h3>
+                <button class="modal-close" onclick="closeCategoryModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>分类名称 *</label>
+                    <input type="text" id="categoryName" placeholder="请输入分类名称">
+                </div>
+                <div class="form-group">
+                    <label>分类标识 *</label>
+                    <input type="text" id="categoryId" placeholder="请输入英文标识，如：algorithm">
+                </div>
+                <div class="form-group">
+                    <label>标识颜色</label>
+                    <div class="color-picker">
+                        <span class="color-option" style="background: #4CAF50;" data-color="#4CAF50" onclick="selectColor(this)"></span>
+                        <span class="color-option" style="background: #2196F3;" data-color="#2196F3" onclick="selectColor(this)"></span>
+                        <span class="color-option" style="background: #FF9800;" data-color="#FF9800" onclick="selectColor(this)"></span>
+                        <span class="color-option" style="background: #9C27B0;" data-color="#9C27B0" onclick="selectColor(this)"></span>
+                        <span class="color-option" style="background: #f44336;" data-color="#f44336" onclick="selectColor(this)"></span>
+                        <span class="color-option" style="background: #00BCD4;" data-color="#00BCD4" onclick="selectColor(this)"></span>
+                        <span class="color-option" style="background: #795548;" data-color="#795548" onclick="selectColor(this)"></span>
+                        <span class="color-option" style="background: #607D8B;" data-color="#607D8B" onclick="selectColor(this)"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCategoryModal()">取消</button>
+                <button class="btn btn-primary" onclick="saveCategory()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

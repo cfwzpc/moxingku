@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管网统一模型库平台 - 模型预览</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="https://neeko-copilot.bytedance.net/api/text_to_image?prompt=China%20National%20Oil%20and%20Gas%20Pipeline%20Network%20Corporation%20logo%20blue%20orange%20minimalist%20corporate%20design&image_size=square" alt="国家管网" class="logo-image">
+                    <span class="logo-text">管网统一模型库平台</span>
+                </div>
+                <nav class="nav">
+                    <ul class="menu">
+                        <li class="menu-item" onclick="navigateTo('index.html')">
+                            <span class="menu-icon">🏠</span>
+                            <span class="menu-text">首页</span>
+                        </li>
+                        <li class="menu-item" onclick="navigateTo('register.html')">
+                            <span class="menu-icon">📝</span>
+                            <span class="menu-text">模型注册</span>
+                        </li>
+                        <li class="menu-item active">
+                            <span class="menu-icon">👁️</span>
+                            <span class="menu-text">模型预览</span>
+                        </li>
+                        <li class="menu-item" onclick="navigateTo('statistics.html')">
+                            <span class="menu-icon">📊</span>
+                            <span class="menu-text">模型统计</span>
+                        </li>
+                        <li class="menu-item" onclick="navigateTo('scenario.html')">
+                            <span class="menu-icon">🎯</span>
+                            <span class="menu-text">模型场景</span>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="header-right">
+                    <span class="user-info">管理员</span>
+                    <span class="logout">退出</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-title">
+                <h1>模型预览</h1>
+                <p>预览注册后的模型，支持在线调试和效果查看</p>
+            </div>
+
+            <div class="preview-container">
+                <div class="model-sidebar">
+                    <div class="sidebar-header">
+                        <h3>模型列表</h3>
+                        <input type="text" placeholder="搜索模型..." class="sidebar-search" id="modelSearch">
+                    </div>
+                    <div class="model-tree">
+                        <div class="tree-item active" onclick="selectModel('hydraulic')">
+                            <span class="tree-icon">💧</span>
+                            <span>管网水力模型 V3.2</span>
+                        </div>
+                        <div class="tree-item" onclick="selectModel('thermal')">
+                            <span class="tree-icon">🔥</span>
+                            <span>热力管网仿真模型</span>
+                        </div>
+                        <div class="tree-item" onclick="selectModel('water')">
+                            <span class="tree-icon">💡</span>
+                            <span>水质预测模型</span>
+                        </div>
+                        <div class="tree-item" onclick="selectModel('optimization')">
+                            <span class="tree-icon">⚡</span>
+                            <span>管网优化模型</span>
+                        </div>
+                        <div class="tree-item" onclick="selectModel('leakage')">
+                            <span class="tree-icon">🔍</span>
+                            <span>泄漏检测模型</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-main">
+                    <div class="model-header">
+                        <div class="model-info">
+                            <span class="model-icon">💧</span>
+                            <div>
+                                <h2>管网水力模型 V3.2</h2>
+                                <p class="model-desc">基于EPANET的供水管网水力计算模型，支持稳态和瞬态模拟</p>
+                            </div>
+                        </div>
+                        <div class="model-actions">
+                            <button class="btn btn-secondary" onclick="resetModel()">🔄 重置</button>
+                            <button class="btn btn-primary" onclick="runSimulation()">▶️ 运行模拟</button>
+                        </div>
+                    </div>
+
+                    <div class="preview-tabs">
+                        <div class="tab active" onclick="showTab('preview')">预览效果</div>
+                        <div class="tab" onclick="showTab('debug')">在线调试</div>
+                        <div class="tab" onclick="showTab('params')">参数配置</div>
+                        <div class="tab" onclick="showTab('results')">结果分析</div>
+                    </div>
+
+                    <div class="tab-content" id="preview">
+                        <div class="preview-canvas">
+                            <div class="canvas-header">
+                                <span>管网拓扑图</span>
+                                <div class="canvas-tools">
+                                    <button class="tool-btn" title="放大">🔍+</button>
+                                    <button class="tool-btn" title="缩小">🔍-</button>
+                                    <button class="tool-btn" title="全屏">⛶</button>
+                                </div>
+                            </div>
+                            <div class="canvas-area">
+                                <svg viewBox="0 0 600 400" class="network-svg">
+                                    <defs>
+                                        <linearGradient id="pipeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" style="stop-color:#2a5298"/>
+                                            <stop offset="100%" style="stop-color:#1e3c72"/>
+                                        </linearGradient>
+                                        <filter id="glow">
+                                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                            <feMerge>
+                                                <feMergeNode in="coloredBlur"/>
+                                                <feMergeNode in="SourceGraphic"/>
+                                            </feMerge>
+                                        </filter>
+                                    </defs>
+                                    <rect x="50" y="150" width="60" height="40" rx="5" fill="#4CAF50" filter="url(#glow)"/>
+                                    <text x="80" y="175" text-anchor="middle" fill="white" font-size="12">水源</text>
+                                    <circle cx="200" cy="100" r="15" fill="#FF9800" filter="url(#glow)"/>
+                                    <text x="200" y="105" text-anchor="middle" fill="white" font-size="10">节点A</text>
+                                    <circle cx="350" cy="180" r="15" fill="#FF9800" filter="url(#glow)"/>
+                                    <text x="350" y="185" text-anchor="middle" fill="white" font-size="10">节点B</text>
+                                    <circle cx="500" cy="150" r="15" fill="#FF9800" filter="url(#glow)"/>
+                                    <text x="500" y="155" text-anchor="middle" fill="white" font-size="10">节点C</text>
+                                    <circle cx="350" cy="300" r="15" fill="#FF9800" filter="url(#glow)"/>
+                                    <text x="350" y="305" text-anchor="middle" fill="white" font-size="10">节点D</text>
+                                    <line x1="110" y1="170" x2="185" y2="100" stroke="url(#pipeGradient)" stroke-width="4" marker-end="url(#arrow)"/>
+                                    <line x1="215" y1="100" x2="335" y2="180" stroke="url(#pipeGradient)" stroke-width="4"/>
+                                    <line x1="365" y1="180" x2="485" y2="150" stroke="url(#pipeGradient)" stroke-width="4"/>
+                                    <line x1="215" y1="100" x2="335" y2="300" stroke="url(#pipeGradient)" stroke-width="4"/>
+                                    <line x1="365" y1="180" x2="365" y2="285" stroke="url(#pipeGradient)" stroke-width="4"/>
+                                    <path d="M500 150 Q550 100 550 150" stroke="#4CAF50" stroke-width="3" fill="none" stroke-dasharray="5,5"/>
+                                    <text x="540" y="120" fill="#4CAF50" font-size="10">输出</text>
+                                </svg>
+                                <div class="flow-animation" style="animation: flow 2s linear infinite;"></div>
+                            </div>
+                            <div class="canvas-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #4CAF50;"></span>
+                                    <span>水源/输出</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #FF9800; border-radius: 50%;"></span>
+                                    <span>节点</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #2a5298; width: 30px;"></span>
+                                    <span>管道</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="debug" style="display: none;">
+                        <div class="debug-panel">
+                            <div class="debug-header">
+                                <h4>调试控制台</h4>
+                                <button class="btn btn-secondary" onclick="clearConsole()">清空日志</button>
+                            </div>
+                            <div class="console-output" id="consoleOutput">
+                                <div class="log-entry info">[INFO] 模型加载完成</div>
+                                <div class="log-entry info">[INFO] 初始化水力计算引擎</div>
+                                <div class="log-entry success">[SUCCESS] 网络拓扑构建成功</div>
+                                <div class="log-entry info">[INFO] 正在加载边界条件...</div>
+                                <div class="log-entry info">[INFO] 节点数: 4, 管段数: 5</div>
+                                <div class="log-entry success">[SUCCESS] 模型准备就绪</div>
+                            </div>
+                            <div class="debug-input">
+                                <input type="text" placeholder="输入调试命令..." id="debugInput">
+                                <button class="btn btn-primary" onclick="executeCommand()">执行</button>
+                            </div>
+                        </div>
+                        <div class="variable-watch">
+                            <h4>变量监控</h4>
+                            <div class="watch-list">
+                                <div class="watch-item">
+                                    <span>总流量</span>
+                                    <span class="watch-value">125.6 m³/h</span>
+                                </div>
+                                <div class="watch-item">
+                                    <span>平均压力</span>
+                                    <span class="watch-value">0.35 MPa</span>
+                                </div>
+                                <div class="watch-item">
+                                    <span>最大流速</span>
+                                    <span class="watch-value">1.2 m/s</span>
+                                </div>
+                                <div class="watch-item">
+                                    <span>计算迭代</span>
+                                    <span class="watch-value">23</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="params" style="display: none;">
+                        <div class="params-form">
+                            <div class="param-section">
+                                <h4>边界条件</h4>
+                                <div class="param-row">
+                                    <label>水源压力</label>
+                                    <input type="number" value="0.5" step="0.1" class="param-input">
+                                    <span class="param-unit">MPa</span>
+                                </div>
+                                <div class="param-row">
+                                    <label>节点C需求</label>
+                                    <input type="number" value="50" step="1" class="param-input">
+                                    <span class="param-unit">m³/h</span>
+                                </div>
+                                <div class="param-row">
+                                    <label>节点D需求</label>
+                                    <input type="number" value="30" step="1" class="param-input">
+                                    <span class="param-unit">m³/h</span>
+                                </div>
+                            </div>
+                            <div class="param-section">
+                                <h4>计算参数</h4>
+                                <div class="param-row">
+                                    <label>最大迭代次数</label>
+                                    <input type="number" value="100" step="10" class="param-input">
+                                    <span class="param-unit">次</span>
+                                </div>
+                                <div class="param-row">
+                                    <label>收敛精度</label>
+                                    <input type="number" value="0.001" step="0.001" class="param-input">
+                                    <span class="param-unit">MPa</span>
+                                </div>
+                                <div class="param-row">
+                                    <label>模拟时长</label>
+                                    <input type="number" value="24" step="1" class="param-input">
+                                    <span class="param-unit">小时</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="saveParams()">保存参数</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="results" style="display: none;">
+                        <div class="results-overview">
+                            <div class="result-card">
+                                <div class="result-icon">📊</div>
+                                <div class="result-info">
+                                    <div class="result-value">125.6</div>
+                                    <div class="result-label">总流量 (m³/h)</div>
+                                </div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-icon">📈</div>
+                                <div class="result-info">
+                                    <div class="result-value">0.35</div>
+                                    <div class="result-label">平均压力 (MPa)</div>
+                                </div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-icon">⏱️</div>
+                                <div class="result-info">
+                                    <div class="result-value">0.8s</div>
+                                    <div class="result-label">计算耗时</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="results-detail">
+                            <h4>节点压力结果</h4>
+                            <table class="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>节点</th>
+                                        <th>压力 (MPa)</th>
+                                        <th>水头 (m)</th>
+                                        <th>状态</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>节点A</td>
+                                        <td>0.42</td>
+                                        <td>42.8</td>
+                                        <td><span class="status running">正常</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>节点B</td>
+                                        <td>0.38</td>
+                                        <td>38.8</td>
+                                        <td><span class="status running">正常</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>节点C</td>
+                                        <td>0.35</td>
+                                        <td>35.7</td>
+                                        <td><span class="status running">正常</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>节点D</td>
+                                        <td>0.32</td>
+                                        <td>32.6</td>
+                                        <td><span class="status pending">偏低</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 管网统一模型库平台 - 版权所有</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
